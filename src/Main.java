@@ -1,13 +1,27 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+/**
+ * Практическая работа по операторам условного перехода
+ * @author Дмитрий Малышев
+ * @since 2025
+ */
+public class Main {
+    public static void main(String[] args) {
+        // Практика #1 - Преобразование if-else в тернарный оператор
+        int a = 2;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+        // Исходный код с if-else
+        int i1 = 0;
+        if (a == 1) {
+            i1 = 1;
+        } else if (a == 2) {
+            i1 = 2;
+        } else {
+            i1 = 3;
+        }
+
+        // Тернарный оператор
+        int i2 = (a == 1) ? 1 : (a == 2) ? 2 : 3;
+
+        System.out.println("if-else: " + i1);
+        System.out.println("тернарный: " + i2);
+    }
 }
