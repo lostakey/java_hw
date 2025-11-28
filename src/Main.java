@@ -1,13 +1,37 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+/**
+ * Главный класс для демонстрации вызовов статического метода
+ * @author Дмитрий Малышев
+ * @since 2025
+ */
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== Практика #1 - Варианты вызова статического метода ===\n");
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+        // Вариант 1: Вызов через имя класса
+        System.out.println("--- Вызов через имя класса ---");
+        A.printVars();
+
+        // Вариант 2: Вызов через объект класса
+        System.out.println("\n--- Вызов через объект класса ---");
+        A obj = new A();
+        obj.printVars();
+
+        // Вариант 3: Вызов из другого статического метода того же класса
+        System.out.println("\n--- Вызов из другого статического метода того же класса ---");
+        callPrintVarsFromSameClass();
+
+        // Вариант 4: Вызов из статического метода другого класса
+        System.out.println("\n--- Вызов из статического метода другого класса ---");
+        callPrintVarsFromDifferentClass();
+    }
+
+    // Статический метод для демонстрации вызова из того же класса
+    public static void callPrintVarsFromSameClass() {
+        A.printVars(); // Вызов через имя класса
+    }
+
+    // Статический метод для демонстрации вызова из другого класса
+    public static void callPrintVarsFromDifferentClass() {
+        A.printVars(); // Вызов через имя класса
+    }
 }
