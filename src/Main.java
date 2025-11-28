@@ -1,13 +1,47 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+/**
+ * Практическая работа по методам с переменным числом пароаметров
+ * @author Дмитрий Малышев
+ * @since 2025
+ */
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+/**
+ * Практика #1 - Перегруженные методы с переменным числом параметров
+ */
+class VarargsOverload {
+    public void processValues(int... numbers) {
+        System.out.print("int...: ");
+        for (int num : numbers) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+
+    public void processValues(String... strings) {
+        System.out.print("String...: ");
+        for (String str : strings) {
+            System.out.print(str + " ");
+        }
+        System.out.println();
+    }
+
+    public void processValues(String prefix, int... numbers) {
+        System.out.print("String, int...: " + prefix + " - ");
+        for (int num : numbers) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+}
+
+/**
+ * Главный класс для демонстрации практики
+ */
+public class Main {
+    public static void main(String[] args) {
+        VarargsOverload vo = new VarargsOverload();
+
+        vo.processValues(1, 2, 3);
+        vo.processValues("A", "B", "C");
+        vo.processValues("Numbers", 10, 20);
+    }
 }
