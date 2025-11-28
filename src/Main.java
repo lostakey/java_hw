@@ -1,13 +1,80 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+/**
+ * Практическая работа по перечислениям в Java
+ * @author Дмитрий Малышев
+ * @since 2025
+ */
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+/**
+ * Практика #1 - Инициализация элементов перечисления
+ */
+enum CoffeeSize {
+    // Инициализация элементов с параметрами
+    SMALL(200, 50),
+    MEDIUM(300, 75),
+    LARGE(400, 100),
+    XLARGE(500, 125);
+
+    private final int volume;    // в мл
+    private final int price;     // в рублях
+
+    // Конструктор перечисления
+    CoffeeSize(int volume, int price) {
+        this.volume = volume;
+        this.price = price;
+    }
+
+    public int getVolume() {
+        return volume;
+    }
+
+    public int getPrice() {
+        return price;
+    }
+}
+
+/**
+ * Практика #2 - Перечисление с дополнительным методом
+ */
+enum Day {
+    MONDAY("Понедельник", false),
+    TUESDAY("Вторник", false),
+    WEDNESDAY("Среда", false),
+    THURSDAY("Четверг", false),
+    FRIDAY("Пятница", false),
+    SATURDAY("Суббота", true),
+    SUNDAY("Воскресенье", true);
+
+    private final String russianName;
+    private final boolean isWeekend;
+
+    // Конструктор
+    Day(String russianName, boolean isWeekend) {
+        this.russianName = russianName;
+        this.isWeekend = isWeekend;
+    }
+
+    // Дополнительный метод
+    public String getDescription() {
+        return russianName + (isWeekend ? " - выходной день" : " - рабочий день");
+    }
+}
+
+/**
+ * Главный класс для демонстрации практики
+ */
+public class Main {
+    public static void main(String[] args) {
+        // Практика #1 - использование перечисления с инициализацией
+        System.out.println("=== Практика #1 - Инициализация элементов перечисления ===");
+        CoffeeSize large = CoffeeSize.LARGE;
+        System.out.println("Большой кофе: " + large.getVolume() + " мл, цена: " + large.getPrice() + " руб");
+
+        // Практика #2 - использование перечисления с дополнительными методами
+        System.out.println("\n=== Практика #2 - Перечисление с дополнительными методами ===");
+        Day today = Day.MONDAY;
+        System.out.println(today.getDescription());
+
+        Day weekend = Day.SATURDAY;
+        System.out.println(weekend.getDescription());
+    }
 }
