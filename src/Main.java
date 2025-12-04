@@ -1,13 +1,56 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+/**
+ * Практическая работа по обработке нескольких исключений в Java
+ * @author Дмитрий Малышев
+ * @since 2025
+ */
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+// Иерархия исключений для практики #1
+class Ex1 extends Exception {
+    public Ex1(String message) {
+        super(message);
+    }
+}
+
+class Ex2 extends Ex1 {
+    public Ex2(String message) {
+        super(message);
+    }
+}
+
+class Ex3 extends Ex2 {
+    public Ex3(String message) {
+        super(message);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== Практика #1 ===\n");
+
+        // 1. Несколько исключений обрабатываются одинаково
+        System.out.println("1. Одинаковая обработка нескольких исключений:");
+        try {
+            int[] arr = new int[3];
+            arr[5] = 10; // ArrayIndexOutOfBoundsException
+        } catch (ArrayIndexOutOfBoundsException | NullPointerException e) {
+            System.out.println("   Ошибка: " + e.getClass().getSimpleName());
+        }
+
+        // 2. Иерархия исключений (Ex1 -> Ex2 -> Ex3)
+        System.out.println("\n2. Иерархия исключений:");
+        try {
+            throw new Ex3("Исключение Ex3");
+        } catch (Ex3 e) {
+            System.out.println("   Перехвачено Ex3");
+        } catch (Ex2 e) {
+            System.out.println("   Перехвачено Ex2");
+        } catch (Ex1 e) {
+            System.out.println("   Перехвачено Ex1");
+        }
+
+        System.out.println("\n=== Практика #2 ===\n");
+
+        System.out.println("final в catch означает, что переменная исключения");
+        System.out.println("не может быть переприсвоена внутри блока catch.");
+    }
 }
