@@ -1,13 +1,63 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+/**
+ * Практическая работа по потокам ввода/вывода в Java
+ * @author Дмитрий Малышев
+ * @since 2025
+ */
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+import java.io.*;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== Практика #1 - InputStream.read() ===\n");
+
+        // Пример использования ByteArrayInputStream (подкласс InputStream)
+        byte[] data = {65, 66, 67, 68, 69}; // ASCII: A, B, C, D, E
+        try (InputStream input = new ByteArrayInputStream(data)) {
+            int byteValue;
+            System.out.print("Прочитанные байты: ");
+            while ((byteValue = input.read()) != -1) {
+                System.out.print(byteValue + "(" + (char)byteValue + ") ");
+            }
+            System.out.println();
+        } catch (IOException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        System.out.println("\n=== Практика #2 - OutputStream.write(int) ===\n");
+
+        // Пример использования ByteArrayOutputStream (подкласс OutputStream)
+        try (OutputStream output = new ByteArrayOutputStream()) {
+            output.write(72);  // H
+            output.write(101); // e
+            output.write(108); // l
+            output.write(108); // l
+            output.write(111); // o
+
+            ByteArrayOutputStream baos = (ByteArrayOutputStream) output;
+            System.out.println("Записанные данные: " + baos.toString());
+        } catch (IOException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        System.out.println("\n=== Практика #3 - Зачем Reader/Writer? ===\n");
+
+        System.out.println("Reader/Writer работают с символами (char), а InputStream/OutputStream с байтами.");
+        System.out.println("Reader/Writer автоматически обрабатывают кодировки символов.");
+        System.out.println("InputStream/OutputStream для бинарных данных, Reader/Writer для текста.");
+
+        System.out.println("\n=== Практика #4 - AutoCloseable ===\n");
+
+        System.out.println("AutoCloseable нужен для автоматического закрытия ресурсов в try-with-resources.");
+        System.out.println("Пример с FileInputStream (реализует AutoCloseable):");
+
+        // Пример try-with-resources
+        try (InputStream fileInput = new ByteArrayInputStream("Тест".getBytes())) {
+            System.out.println("Ресурс открыт, читаем данные...");
+            int dataByte = fileInput.read();
+            System.out.println("Первый байт: " + dataByte);
+        } catch (IOException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+        // Ресурс автоматически закрывается здесь
+    }
 }
