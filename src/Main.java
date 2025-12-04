@@ -1,13 +1,40 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+/**
+ * Практическая работа по блоку finally в Java
+ * @author Дмитрий Малышев
+ * @since 2025
+ */
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== Практика #1 ===\n");
+        System.out.println("try без catch и finally - НЕЛЬЗЯ.");
+        System.out.println("Ошибка компиляции: try без catch или finally.");
+
+        // Ошибка компиляции:
+        // try {
+        //     System.out.println("Код");
+        // }
+
+        System.out.println("\n=== Практика #2 ===\n");
+        System.out.println("try только с finally - МОЖНО.");
+
+        try {
+            System.out.println("Код в try-блоке");
+        } finally {
+            System.out.println("Код в finally выполнится всегда");
+        }
+
+        System.out.println("\n=== Практика #3 ===\n");
+        System.out.println("try с двумя finally - НЕЛЬЗЯ.");
+        System.out.println("Ошибка компиляции: только один finally блок.");
+
+        // Ошибка компиляции:
+        // try {
+        //     System.out.println("Код");
+        // } finally {
+        //     System.out.println("Первый finally");
+        // } finally {
+        //     System.out.println("Второй finally");
+        // }
+    }
 }
