@@ -1,13 +1,39 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+/**
+ * Практическая работа по обработке исключений в Java
+ * @author Дмитрий Малышев
+ * @since 2025
+ */
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== Практика #1 - Обработка исключений ===\n");
+
+        System.out.println("1. Исключение, которое будет перехвачено:");
+        try {
+            // Это исключение будет перехвачено
+            int result = divide(10, 0);
+        } catch (ArithmeticException e) {
+            System.out.println("   Перехвачено: " + e.getClass().getSimpleName());
+            System.out.println("   Сообщение: " + e.getMessage());
+        }
+
+        System.out.println("\n2. Исключение, которое приведет к аварийной остановке:");
+        // Это исключение не будет перехвачено - аварийная остановка
+        processArray();
+
+        // Этот код не выполнится из-за аварийной остановки выше
+        System.out.println("Этот текст не будет выведен");
+    }
+
+    // Метод, который может сгенерировать перехватываемое исключение
+    private static int divide(int a, int b) {
+        return a / b; // ArithmeticException при b = 0
+    }
+
+    // Метод, который сгенерирует неперехваченное исключение
+    private static void processArray() {
+        int[] numbers = {1, 2, 3};
+        // ArrayIndexOutOfBoundsException - не будет перехвачено
+        System.out.println("   Элемент массива: " + numbers[10]);
+    }
 }
